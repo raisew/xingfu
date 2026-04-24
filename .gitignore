@@ -1,0 +1,7 @@
+.hbuilderx
+node_modules
+unpackage/cache
+unpackage/dist
+unpackage/release
+yarn.lock
+.DS_Store
