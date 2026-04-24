@@ -1,0 +1,197 @@
+const apis = [{
+	name: 'wechatLogin',
+	url: '/user/wechatLogin',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'upload',
+	url: '/common/upload',
+	method: 'postFile',
+	loading: true,
+}, {
+	name: 'userDetail',
+	url: '/user/userDetail',
+	method: 'get',
+}, {
+	name: 'indexBanner',
+	url: '/index/banner',
+	method: 'get',
+}, {
+	name: 'suggestGoods',
+	url: '/index/suggestGoods',
+	method: 'post',
+}, {
+	name: 'goodsDetail',
+	url: '/goods/goodsDetail',
+	method: 'post',
+}, {
+	name: 'addShopCarGoods',
+	url: '/order/addShopCarGoods',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'brand',
+	url: '/goods/brand',
+	method: 'get',
+}, {
+	name: 'goodsClassify',
+	url: '/goods/goodsClassify',
+	method: 'get',
+}, {
+	name: 'goodsList',
+	url: '/goods/goodsList',
+	method: 'post',
+}, {
+	name: 'shopCarList',
+	url: '/order/shopCarList',
+	method: 'post',
+}, {
+	name: 'editShopCar',
+	url: '/order/editShopCar',
+	method: 'post',
+}, {
+	name: 'delShopCarGoods',
+	url: '/order/delShopCarGoods',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'delAllShopCarGoods',
+	url: '/order/delAllShopCarGoods',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'aboutUs',
+	url: '/index/aboutUs',
+	method: 'post',
+}, {
+	name: 'getServer',
+	url: '/index/getServer',
+	method: 'get',
+}, {
+	name: 'addressList',
+	url: '/order/addressList',
+	method: 'get',
+}, {
+	name: 'addAddress',
+	url: '/order/addAddress',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'editAddress',
+	url: '/order/editAddress',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'delAddress',
+	url: '/order/delAddress',
+	method: 'get',
+	loading: true,
+}, {
+	name: 'card',
+	url: '/user/card',
+	method: 'get',
+}, {
+	name: 'card',
+	url: '/user/card',
+	method: 'get',
+}, {
+	name: 'creatOrder',
+	url: '/order/creatOrder',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'getSignData',
+	url: '/user/getSignData',
+	method: 'get',
+}, {
+	name: 'confirmTheOrder',
+	url: '/order/confirmOrder',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'payOrder',
+	url: '/order/payOrder',
+	method: 'post',
+}, {
+	name: 'orderList',
+	url: '/order/orderList',
+	method: 'get',
+}, {
+	name: 'orderDetail',
+	url: '/order/orderDetail',
+	method: 'get',
+}, {
+	name: 'cancelOrder',
+	url: '/order/cancelOrder',
+	method: 'get',
+}, {
+	name: 'confirmOrder',
+	url: '/order/confirm',
+	method: 'get',
+}, {
+	name: 'testWeiPay',
+	url: '/order/testWeiPay',
+	method: 'post',
+}, {
+	name: 'goodsStore',
+	url: '/user/goodsStore',
+	method: 'get',
+}, {
+	name: 'delLoveGoods',
+	url: '/user/delLoveGoods',
+	method: 'get',
+}, {
+	name: 'moneyLog',
+	url: '/user/moneyLog',
+	method: 'get',
+}, {
+	name: 'withdraw',
+	url: '/user/withdraw',
+	method: 'post',
+}, {
+	name: 'withdrawLog',
+	url: '/user/withdrawLog',
+	method: 'get',
+}, {
+	name: 'idcardApply',
+	url: '/user/idcardApply',
+	method: 'post',
+	loading: true,
+}, {
+	name: 'getApply',
+	url: '/user/getApply',
+	method: 'post',
+}, {
+	name: 'scoreLog',
+	url: '/user/scoreLog',
+	method: 'get',
+}, {
+	name: 'team',
+	url: '/user/teem',
+	method: 'post',
+}, {
+	name: 'library',
+	url: '/user/library',
+	method: 'get',
+}, {
+	name: 'libraryDetail',
+	url: '/user/libraryDetail',
+	method: 'get',
+}, {
+	name: 'loveGoodsList',
+	url: '/user/loveGoodsList',
+	method: 'get',
+}, {
+	name: 'vip',
+	url: '/index/vip',
+	method: 'get',
+}, {
+	name: 'share',
+	url: '/index/share',
+	method: 'get',
+}]
+
+
+console.log('api数量', apis.length)
+
+export default apis

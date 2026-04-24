@@ -1,0 +1,201 @@
+{
+	"pages": [
+		// 主包：存放tabBar页面和公共依赖
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/category/category",
+			"style": {
+				"navigationBarTitleText": "分类"
+			}
+		},
+		{
+			"path": "pages/cart/cart",
+			"style": {
+				"navigationBarTitleText": "购物车"
+			}
+		},
+		{
+			"path": "pages/star/star",
+			"style": {
+				"navigationBarTitleText": "星语"
+			}
+		},
+		{
+			"path": "pages/mine/mine",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"navigationBarTextStyle": "white"
+			}
+		}
+	],
+	"subPackages": [{
+			"root": "pages-sub/goods",
+			"pages": [{
+				"path": "goods-detail",
+				"style": {
+					"navigationStyle": "custom",
+					"navigationBarTitleText": "商品详情"
+				}
+			}]
+		}, {
+			"root": "pages-sub/star",
+			"pages": [{
+				"path": "star-detail",
+				"style": {
+					"navigationStyle": "custom",
+					"navigationBarTitleText": "详情"
+				}
+			}]
+		},
+		{
+			"root": "pages-sub/order",
+			"pages": [{
+				"path": "order",
+				"style": {
+					"navigationBarTitleText": "我的订单"
+				}
+			}, {
+				"path": "order-detail",
+				"style": {
+					"navigationBarTitleText": "订单详情",
+					"navigationBarTextStyle": "white"
+				}
+			}, {
+				"path": "order-confirm",
+				"style": {}
+			}]
+		},
+		{
+			"root": "pages-sub/user",
+			"pages": [{
+					"path": "login",
+					"style": {
+						"navigationBarTitleText": "登录"
+					}
+				}, {
+					"path": "share",
+					"style": {
+						"navigationBarTitleText": "星分享"
+					}
+				}, {
+					"path": "address",
+					"style": {
+						"navigationBarTitleText": "地址管理"
+					}
+				}, {
+					"path": "coupon",
+					"style": {
+						"navigationBarTitleText": "优惠券"
+					}
+				}, {
+					"path": "wallet",
+					"style": {
+						"navigationBarTitleText": "星钱包",
+						"navigationBarTextStyle": "white"
+					}
+				}, {
+					"path": "team",
+					"style": {
+						"navigationBarTitleText": "星团队",
+						"navigationBarTextStyle": "white"
+					}
+				},
+				{
+					"path": "score",
+					"style": {
+						"navigationBarTitleText": "星积分",
+						"navigationBarTextStyle": "white"
+					}
+				},
+				{
+					"path": "real-name",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "withdraw",
+					"style": {
+						"navigationBarTitleText": "提现",
+						"navigationBarTextStyle": "white"
+					}
+				},
+				{
+					"path": "collection",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "member-rights",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "withdraw-record",
+					"style": {
+						"navigationBarTitleText": "提现记录",
+						"navigationBarTextStyle": "white"
+					}
+				},
+				{
+					"path": "about",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				}
+			]
+		}
+	],
+	"preloadRule": {
+		// "pages/index/index": {
+		// 	"network": "all",
+		// 	"packages": []
+		// }
+		// "pages/mine/mine": {
+		// 	"network": "wifi",
+		// 	"packages": ["pages-sub/user"]
+		// }
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "美妆",
+		"navigationBarBackgroundColor": "#000",
+		"backgroundColor": "#F8F8F8",
+		"enablePullDownRefresh": false,
+		"navigationStyle": "custom",
+		"onReachBottomDistance": 100,
+		"app-plus": {
+			"bounce": "none"
+		}
+	},
+	"uniIdRouter": {},
+	"tabBar": {
+		"backgroundColor": "#ffffff",
+		"borderStyle": "white",
+		"custom": true,
+		"list": [{
+				"pagePath": "pages/index/index"
+			},
+			{
+				"pagePath": "pages/category/category"
+			},
+			{
+				"pagePath": "pages/cart/cart"
+			},
+			{
+				"pagePath": "pages/star/star"
+			},
+			{
+				"pagePath": "pages/mine/mine"
+			}
+		]
+	}
+}
