@@ -219,6 +219,7 @@
 			if (res.code == 1) {
 				proxy.Pub.msg('删除成功', 'success');
 				reloadData();
+				uni.$emit('update_cartNum')
 			}
 		})
 	}
@@ -249,6 +250,7 @@
 
 	onLoad(() => {})
 	onShow(() => {
+		uni.$emit('update_cartNum')
 		getDataList();
 	})
 </script>

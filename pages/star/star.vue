@@ -1,5 +1,5 @@
 <template>
-	<mypage>
+	<mypage2>
 		<view class="flex flex-column h-100vh overflow-hidden">
 			<mynavbar :is-back="false" title="素材" header-class="bgc-base"></mynavbar>
 			<view class="pdl-24 pdr-24 pdt-10">
@@ -58,7 +58,7 @@
 				@on-save="handleSaveMaterial" @on-close="shareStatus = 'hide'" />
 			<com-tabbar :index="3" title="素材"></com-tabbar>
 		</view>
-	</mypage>
+	</mypage2>
 
 </template>
 

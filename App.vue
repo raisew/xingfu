@@ -19,10 +19,20 @@
 
 
 	const getUserInfo = async () => {
+		const token = proxy.Pub.getStore('token');
+		if (!token) return false;
 		const res = await proxy.$api.userDetail();
 		console.log(res);
 		if (res.code == 1) {
 			proxy.Pub.setStore('setUserinfo', res.data);
+		}
+	}
+	const getCartNum = async () => {
+		const token = proxy.Pub.getStore('token');
+		if (!token) return false;
+		const res = await proxy.$api.shopCarNum();
+		if (res.code == 1) {
+			proxy.Pub.setStore('setCartNum', res.data);
 		}
 	}
 
@@ -62,10 +72,15 @@
 		uni.$on('update_userinfo', () => {
 			getUserInfo();
 		})
+		uni.$on('update_cartNum', () => {
+			getCartNum();
+		})
 
 	})
+
 	onShow(() => {
 		console.log('App Show')
+		getCartNum();
 
 	})
 	onHide(() => {
@@ -114,8 +129,9 @@
 		}
 	}
 
-	.arba {
-		direction: rtl;
+	button::after {
+		border: none;
+		border-radius: 0;
 	}
 
 

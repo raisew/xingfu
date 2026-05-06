@@ -1,5 +1,5 @@
 <template>
-	<mypage class-name="bgc-primary">
+	<mypage2 class-name="bgc-primary">
 		<mynavbar title="商品详情" headerClass="bgc-primary"></mynavbar>
 		<uv-swiper :displayMultipleItems="0" :list="imgList" key-name="url" @change="e => imgIndex = e.current"
 			:autoplay="false" indicatorStyle="{'left':'50%', 'transform':'translateX(-50%)'}" height="750rpx"
@@ -67,7 +67,7 @@
 		<!-- 用于生成长图的canvas -->
 		<canvas canvas-id="longImageCanvas" id="longImageCanvas"
 			style="width: 100%; height: 100%; position: fixed; left: -9999px; top: -9999px;"></canvas>
-	</mypage>
+	</mypage2>
 </template>
 
 <script setup>

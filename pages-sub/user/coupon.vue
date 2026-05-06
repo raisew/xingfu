@@ -18,6 +18,23 @@
 						<view class="pdl-24 pdr-24 pdt-24">
 							<!-- 订单列表 -->
 							<view v-if="tab.list && tab.list.length > 0">
+								<!-- <view class="h-160px border-radius-24 mgb-24 pd-24 flex flex-align-center bgc-gradient"
+									style="padding-right: 0;">
+									<view class="w-140px flex flex-align-center flex-justify-center">
+										<text class="font-32 font-middle pdt-10 c-primary">￥</text>
+										<text class="font-60 font-middle c-primary">0</text>
+									</view>
+									<view class="pdl-20 flex flex-column flex-around flex-1">
+
+									</view>
+									<view class="w-128px h-52px">
+										<view class="btn-primary bgc-com-btn round"
+											style="height: 100%;background: linear-gradient(89.61deg, #DADADA 4.06%, #A7866F 85.38%);"
+											@tap="toUse({})">
+											<text class="font-24 font-normal">不使用</text>
+										</view>
+									</view>
+								</view> -->
 								<view class="h-160px border-radius-24 mgb-24 pd-24 flex flex-align-center"
 									:class="item.status==0?'bgc-gradient':'bgc-primary'"
 									:style="{'padding-right': item.status ==0? 0 : '24rpx'}" v-for="item in tab.list">

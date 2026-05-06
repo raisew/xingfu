@@ -14,15 +14,25 @@
 						<view class="flex-1 flex flex-align-center">
 							<view
 								class="w-160px h-146px border-radius-16 flex flex-column flex-justify-center flex-align-center mgl-20 mgr-20"
-								style="background-color: rgba(255, 253, 253, 0.85); border: 1px solid #fff;">
-								<text class="font-32 c-primary">直推</text>
-								<text class="font-48 c-price font-middle pdt-8">{{pageData.child}}</text>
+								:style="pageData.params.type == 1 
+						      ? 'background-color: rgba(255, 253, 253, 0.85); border: 1px solid #fff;' 
+						      : 'background-color: rgba(255, 253, 253, 0.2); border: 1px solid rgba(255,255,255,0.2);'"
+								@tap="changeType('1')">
+								<text class="font-32"
+									:class="pageData.params.type == 1 ? 'c-primary' : 'c-white'">直推</text>
+								<text class="font-48 font-middle pdt-8"
+									:class="pageData.params.type == 1 ? 'c-price' : 'c-white'">{{pageData.child}}</text>
 							</view>
 							<view
 								class="w-160px h-146px border-radius-16 flex flex-column flex-justify-center flex-align-center mgl-20 mgr-20"
-								style="background-color: rgba(255, 253, 253, 0.2); border: 1px solid rgba(255,255,255,0.2);">
-								<text class="font-32 c-white">团队</text>
-								<text class="font-48 c-white font-middle pdt-8">{{pageData.teem_num}}</text>
+								:style="pageData.params.type == 0 
+						      ? 'background-color: rgba(255, 253, 253, 0.85); border: 1px solid #fff;' 
+						      : 'background-color: rgba(255, 253, 253, 0.2); border: 1px solid rgba(255,255,255,0.2);'"
+								@tap="changeType('0')">
+								<text class="font-32"
+									:class="pageData.params.type == 0 ? 'c-primary' : 'c-white'">团队</text>
+								<text class="font-48 font-middle pdt-8"
+									:class="pageData.params.type == 0 ? 'c-price' : 'c-white'">{{pageData.teem_num}}</text>
 							</view>
 						</view>
 						<view
@@ -117,10 +127,12 @@
 		}
 	};
 
+
 	const pageData = reactive({
 		params: {
 			page: 1,
 			limit: 10,
+			type: 1
 		},
 		loadStatus: 'loadmore',
 		nomore: false,
@@ -131,7 +143,7 @@
 	})
 	const getData = async (isMore, callback) => {
 		pageData.loadStatus = 'loading';
-		const res = await proxy.$api.team();
+		const res = await proxy.$api.team(pageData.params);
 		if (res.code == 1) {
 			const resData = res.data;
 			const listData = resData.list;
@@ -157,6 +169,13 @@
 			++pageData.params.page;
 			getData(true);
 		}
+	}
+	const changeType = (type) => {
+		if (type == pageData.params.type) {
+			return false;
+		}
+		pageData.params.type = type;
+		reloadData();
 	}
 	const typeText = (type) => {
 		const typeMap = {

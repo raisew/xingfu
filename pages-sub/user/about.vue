@@ -4,7 +4,7 @@
 			<mynavbar title="关于我们"></mynavbar>
 			<view class="flex-1">
 				<view class="html-content pd-24">
-					<uv-parse :content="data"></uv-parse>
+					<uv-parse :content="data.content"></uv-parse>
 				</view>
 			</view>
 		</view>
@@ -27,13 +27,25 @@
 		proxy
 	} = getCurrentInstance();
 
-	const data = ref('关于我们');
+	const data = ref({});
+	const getData = async () => {
+		const res = await proxy.$api.aboutUs();
+		if (res.code == 1) {
+			const resData = res.data;
+			if (typeof Array.isArray(resData) && resData.length > 0) {
+				data.value = resData[0];
+			} else {
+				data.value = resData;
+			}
+
+		}
+	}
 
 	onLoad(() => {
 
 	})
 	onShow(() => {
-
+		getData();
 	})
 </script>
 

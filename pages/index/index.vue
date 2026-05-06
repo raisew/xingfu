@@ -35,7 +35,8 @@
 					<swiper-item v-for="item in bannerList" :key="item.id">
 						<view class="w-100 h-100 position-relative">
 							<uv-image width="100%" height="100%" :src="item.url"></uv-image>
-							<view class="banner-btn" @click="Pub.toRootPage('/pages/category/category')">
+							<view class="banner-btn"
+								@tap="item.goods_id && Pub.toPage('/pages-sub/goods/goods-detail', {id: item.goods_id})">
 								<view
 									class="w-280px h-72px border-radius-72 bd-white bgc-white-light backdrop-blur flex flex-align-center flex-justify-center">
 									<text class="font-36 c-white">点击选购</text>

@@ -10,6 +10,10 @@
 							class="animate__animated position-relative z-index-3"
 							:class="{'animate__flipInX': pageIndex == index}"></uv-icon>
 						<text class="c-footer pdt-6" :class="{'c-primary': pageIndex == index}">{{item.text}}</text>
+						<view class="position-absolute top-12 left-100 flex flex-column flex-align-center align-center"
+							v-if="index == 2 && Number($store.state.cartNum) > 0">
+							<uv-badge type="error" max="99" :value="$store.state.cartNum"></uv-badge>
+						</view>
 						<!-- <view
 							class="position-absolute w-100 z-index-0 top-0 flex flex-column flex-align-center align-center"
 							style="left:50%;transform: translateX(-50%);" v-if="pageIndex == index">

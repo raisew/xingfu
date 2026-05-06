@@ -286,7 +286,7 @@
 
 	const clickUser = () => {
 		if (proxy.Pub.hasLogin()) {
-
+			proxy.Pub.toPage('/pages-sub/user/personal')
 		} else {
 			proxy.Pub.toLogin();
 		}

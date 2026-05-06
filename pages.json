@@ -148,7 +148,13 @@
 				{
 					"path": "about",
 					"style": {
-						"navigationBarTitleText": ""
+						"navigationBarTitleText": "关于我们"
+					}
+				},
+				{
+					"path": "personal",
+					"style": {
+						"navigationBarTitleText": "个人信息"
 					}
 				}
 			]
@@ -166,7 +172,7 @@
 	},
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
-		"navigationBarTitleText": "美妆",
+		"navigationBarTitleText": "星肤计划",
 		"navigationBarBackgroundColor": "#000",
 		"backgroundColor": "#F8F8F8",
 		"enablePullDownRefresh": false,

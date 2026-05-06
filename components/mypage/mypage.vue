@@ -17,12 +17,10 @@
 		getCurrentInstance
 	} from "vue";
 
-	// import {
-	// 	useWxShare
-	// } from '@/hooks/useWxShare.js'
-
-	// // 调用即可，页面自动拥有分享功能
-	// useWxShare()
+	import {
+		useWxShare
+	} from '@/hooks/useWxShare.js'
+	useWxShare(() => ({}))
 
 	const {
 		proxy
@@ -36,14 +34,7 @@
 	uni.onWindowResize(() => {
 		winMinHeight.value = proxy.Pub.winInfo().screenHeight;
 	})
-	onMounted(() => {
-		// // #ifdef MP-WEIXIN
-		// wx.showShareMenu({
-		// 	withShareTicket: true,
-		// 	menus: ['shareAppMessage', 'shareTimeline']
-		// })
-		// // #endif
-	})
+	onMounted(() => {})
 </script>
 
 <style lang="scss">

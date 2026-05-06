@@ -1,7 +1,12 @@
+# 编辑器/系统缓存
 .hbuilderx
-node_modules
-unpackage/cache
-unpackage/dist
-unpackage/release
-yarn.lock
 .DS_Store
+**/.DS_Store
+
+# 依赖包
+node_modules
+yarn.lock
+
+# uniapp 编译产物（核心要过滤的文件夹）
+unpackage/
+unpackage/**

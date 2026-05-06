@@ -46,6 +46,10 @@ const apis = [{
 	url: '/order/shopCarList',
 	method: 'post',
 }, {
+	name: 'shopCarNum',
+	url: '/order/shopCarNum',
+	method: 'get',
+}, {
 	name: 'editShopCar',
 	url: '/order/editShopCar',
 	method: 'post',
@@ -153,6 +157,10 @@ const apis = [{
 	url: '/user/withdrawLog',
 	method: 'get',
 }, {
+	name: 'goWithdraw',
+	url: '/user/goWithdraw',
+	method: 'post',
+}, {
 	name: 'idcardApply',
 	url: '/user/idcardApply',
 	method: 'post',
@@ -189,6 +197,14 @@ const apis = [{
 	name: 'share',
 	url: '/index/share',
 	method: 'get',
+}, {
+	name: 'wxPhone',
+	url: '/user/wxPhone',
+	method: 'post',
+}, {
+	name: 'profile',
+	url: '/user/profile',
+	method: 'post',
 }]
 
 

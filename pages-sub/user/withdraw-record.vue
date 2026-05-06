@@ -30,11 +30,11 @@
 						</view> -->
 						<view class="flex-1 flex flex-column flex-align-center pdl-10 pdr-10">
 							<text class="font-32 c-text-3">可提现</text>
-							<text class="font-40 c-price font-middle pdt-20">{{pageData.money}}</text>
+							<text class="font-40 c-price font-middle pdt-20">{{pageData.can_withdraw}}</text>
 						</view>
 						<view class="flex-1 flex flex-column flex-align-center pdl-10 pdr-10">
 							<text class="font-32 c-text-3">已提现</text>
-							<text class="font-40 font-middle pdt-20">{{pageData.all_withdraw}}</text>
+							<text class="font-40 font-middle pdt-20">{{pageData.withdraw_money}}</text>
 						</view>
 					</view>
 				</view>
@@ -52,11 +52,19 @@
 					<view class="pd-32 bgc-primary border-radius-16 mgb-16" v-for="item in pageData.list"
 						:key="item.id">
 						<view class="flex flex-between">
-							<text class="flex-1 pdr-12 font-32 c-primary font-middle">{{item.memo}}</text>
-							<text class="font-32 c-primary font-middle">￥{{item.type == 0?'+':''}}{{item.money}}</text>
+							<text class="flex-1 pdr-12 font-32 font-middle" :class="[
+    item.status === 2  ? 'c-status-1' : 
+    item.status == 1 && item.confirm_status == 1 ? 'c-status-2' : 'c-primary'
+  ]">{{statusText(item.status, item.confirm_status)}}</text>
+							<text class="font-32 c-primary font-middle">￥{{item.withdraw_money}}</text>
 						</view>
-						<view class="pdt-18">
-							<text class="c-text-3">{{Pub.toDateTime(item.createtime)}}</text>
+						<view class="pdt-20 flex flex-align-center flex-between h-60px">
+							<text class="c-text-3">{{Pub.toDateTime(item.create_time)}}</text>
+							<view class="w-168px h-60px" v-if="item.status ==1 && item.confirm_status == 0">
+								<view class="btn-primary w-168px h-100 round bgc-com-btn" @tap="goWithdraw(item)">
+									<text class="font-28 font-normal">去提现</text>
+								</view>
+							</view>
 						</view>
 					</view>
 					<nodata v-if="pageData.loaded && pageData.list.length == 0"></nodata>
@@ -67,7 +75,7 @@
 		</view>
 		<myfooter>
 			<view class="pdl-32 pdr-32 pdt-24 pdb-24">
-				<button class="btn-primary bgc-com-btn round" @tap="toWithdraw">
+				<button class="btn-primary bgc-com-btn round" @tap="Pub.toBack()">
 					<text class="font-34">去提现</text>
 				</button>
 			</view>
@@ -148,9 +156,8 @@
 		nomore: false,
 		list: [],
 		loaded: false,
-		all_money: '-',
-		money: '-',
-		all_withdraw: '-',
+		can_withdraw: '-',
+		withdraw_money: '-',
 	})
 	const getData = async (isMore, callback) => {
 		pageData.loadStatus = 'loading';
@@ -158,9 +165,8 @@
 		if (res.code == 1) {
 			const resData = res.data;
 			const listData = resData.list;
-			pageData.all_money = resData.all_money;
-			pageData.money = resData.money;
-			pageData.all_withdraw = resData.all_withdraw;
+			pageData.can_withdraw = resData.can_withdraw;
+			pageData.withdraw_money = resData.withdraw_money;
 			if (isMore) {
 				pageData.list = [...pageData.list, ...listData.data];
 			} else {
@@ -183,12 +189,16 @@
 			getData(true);
 		}
 	}
-	const typeText = (type) => {
+	const statusText = (type, status) => {
 		const typeMap = {
-			1: '推广提成',
-			3: '商品退货',
+			0: '处理中',
+			1: '提现审核成功',
+			2: '提现失败',
 		}
-		return typeMap[type] || '商品购买'
+		if (status == 1 && type == 1) {
+			return '提现成功已到账'
+		}
+		return typeMap[type] || '提现失败'
 	}
 
 	const toWithdraw = () => {
@@ -198,6 +208,57 @@
 		} else {
 			proxy.Pub.toPage('/pages-sub/user/withdraw')
 		}
+	}
+
+	const goWithdraw = async (data) => {
+		let params = {
+			withdraw_id: data.id
+		}
+		const res = await proxy.$api.goWithdraw(params);
+		if (res.code == 1) {
+			await confirmMerchantTransfer(res.data.package_info);
+			reloadData()
+		}
+	}
+	const confirmMerchantTransfer = (packageStr, mchId = '1743847169') => {
+		return new Promise((resolve, reject) => {
+			if (!uni.canIUse('requestMerchantTransfer')) {
+				uni.showToast({
+					title: '微信版本过低，请升级',
+					icon: 'none'
+				})
+				return reject('版本不支持')
+			}
+
+			const appId = uni.getAccountInfoSync().miniProgram.appId
+
+			uni.showLoading({
+				title: '确认收款中...'
+			})
+
+			uni.requestMerchantTransfer({
+				appId,
+				mchId,
+				package: packageStr,
+				success: (res) => {
+					uni.showToast({
+						title: '收款成功，已到账零钱',
+						icon: 'success'
+					})
+					resolve(res)
+				},
+				fail: (err) => {
+					uni.showToast({
+						title: '收款取消/失败',
+						icon: 'none'
+					})
+					reject(err)
+				},
+				complete: () => {
+					uni.hideLoading()
+				}
+			})
+		})
 	}
 
 

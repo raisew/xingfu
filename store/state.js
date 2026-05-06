@@ -3,6 +3,7 @@ const state = {
 	lang: '',
 	themeName: 'light',
 	assetVisible: false,
+	cartNum: 0,
 	configData: {},
 	userinfo: {},
 	addressInfo: {},

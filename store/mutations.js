@@ -22,6 +22,9 @@ const mutations = {
 	setAddressInfo: (state, data) => {
 		state.addressInfo = data;
 	},
+	setCartNum: (state, data) => {
+		state.cartNum = data;
+	},
 	rmStore: (state) => {
 		state.token = '';
 		state.userinfo = {};

@@ -62,7 +62,7 @@
 							</view>
 							<view class="flex flex-between pdt-16 pdb-16 font-26">
 								<text>积分抵扣</text>
-								<text>￥{{pageData.cost_integral || 0}}</text>
+								<text>￥{{Number(pageData.cost_integral)*1e6/(1e8) || 0}}</text>
 							</view>
 							<view class="flex flex-between pdt-16 pdb-16 font-26">
 								<text>优惠券抵扣</text>

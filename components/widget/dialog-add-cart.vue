@@ -87,6 +87,7 @@
 		const res = await proxy.$api.addShopCarGoods(params);
 		if (res.code == 1) {
 			proxy.Pub.msg('添加成功', 'success');
+			uni.$emit('update_cartNum')
 			emit('close');
 		}
 	}
