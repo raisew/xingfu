@@ -168,7 +168,7 @@
 					<view class="bgc-primary border-radius-16">
 						<view class="flex flex-align-center h-112px click-effect">
 							<view class="pdl-28 pdr-18">
-								<uv-icon :name="Pub.getThemeImg('icon/youhuiquan.png')" size="36rpx"></uv-icon>
+								<uv-icon :name="Pub.getThemeImg('icon/tuichudenglu.png')" size="36rpx"></uv-icon>
 							</view>
 							<view class="flex-auto">
 								<text class="font-30">退出登录</text>
