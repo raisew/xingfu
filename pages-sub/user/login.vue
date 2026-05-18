@@ -6,8 +6,8 @@
 			<!-- #ifdef MP-WEIXIN -->
 
 			<view class="w-600px mgt-60">
-				<button class="btn-primary com-btn-bgc round" open-type="agreePrivacyAuthorization|getPhoneNumber"
-					@agreeprivacyauthorization="handleAgreePrivacy" @getphonenumber="getPhoneNumber">
+				<button class="btn-primary com-btn-bgc round" open-type="getPhoneNumber"
+					@getphonenumber="getPhoneNumber">
 					<text>手机快捷登录</text>
 				</button>
 			</view>
@@ -107,7 +107,8 @@
 			proxy.Pub.msg('登录成功');
 			const data = res.data;
 			proxy.Pub.setStore('setToken', data.userinfo.token);
-			proxy.Pub.setStore('setUserInfo', data.userinfo);
+			proxy.Pub.setStore('setUserinfo', data.userinfo);
+			uni.removeStorageSync('invite_code');
 			uni.reLaunch({
 				url: '/pages/mine/mine'
 			})

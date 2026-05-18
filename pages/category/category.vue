@@ -225,6 +225,9 @@
 	const cartStatus = ref('hide');
 	const cartData = ref({});
 	const toAddCart = (data) => {
+		if (!proxy.Pub.hasLogin()) {
+			return proxy.Pub.tipsToLogin();
+		}
 		console.log(data);
 		cartData.value = data;
 		cartStatus.value = 'show';
@@ -331,6 +334,7 @@
 	onLoad(() => {
 		getBrand();
 		getGoodsList();
+		uni.$on('update_goods', () => reloadData())
 	})
 
 	onShow(() => {})

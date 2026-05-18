@@ -1,5 +1,6 @@
 /**
  * 批量保存图片到手机相册（UniApp小程序专用修复版）
+ * 优化：单图/多图区分提示，单张仅提示成功/失败，多张显示数量
  * 修复：await downloadFile数组下标错误、权限前置、错误日志、顺序执行
  * @param {Array} imageList 图片https地址数组
  * @returns {Promise} 结果对象
@@ -43,9 +44,10 @@ export const saveMultipleImages = async (imageList) => {
 	});
 	let successCount = 0;
 	const failList = [];
+	const total = imageList.length;
 
 	// 顺序循环保存（小程序禁止并发Promise.all，会被微信拦截）
-	for (let i = 0; i < imageList.length; i++) {
+	for (let i = 0; i < total; i++) {
 		const imgUrl = imageList[i];
 		try {
 			let filePath = imgUrl;
@@ -84,28 +86,54 @@ export const saveMultipleImages = async (imageList) => {
 
 	uni.hideLoading();
 
-	// 结果提示
-	const total = imageList.length;
-	if (successCount === total) {
-		uni.showToast({
-			title: `保存成功(${successCount}/${total})`,
-			icon: 'success'
-		});
-		return Promise.resolve({
-			successCount,
-			total,
-			failList
-		});
+	// ===================== 优化：区分单图/多图提示 =====================
+	if (total === 1) {
+		// 单张图片：仅提示成功/失败
+		if (successCount === 1) {
+			uni.showToast({
+				title: '保存成功',
+				icon: 'success'
+			});
+			return Promise.resolve({
+				successCount,
+				total,
+				failList
+			});
+		} else {
+			uni.showToast({
+				title: '保存失败',
+				icon: 'none'
+			});
+			return Promise.reject({
+				successCount,
+				total,
+				failList
+			});
+		}
 	} else {
-		uni.showToast({
-			title: `成功${successCount}张，失败${failList.length}张`,
-			icon: 'none',
-			duration: 3000
-		});
-		return Promise.reject({
-			successCount,
-			total,
-			failList
-		});
+		// 多张图片：显示数量统计
+		if (successCount === total) {
+			uni.showToast({
+				title: `保存成功(${successCount}/${total})`,
+				icon: 'success'
+			});
+			return Promise.resolve({
+				successCount,
+				total,
+				failList
+			});
+		} else {
+			uni.showToast({
+				title: `成功${successCount}张，失败${failList.length}张`,
+				icon: 'none',
+				duration: 3000
+			});
+			return Promise.reject({
+				successCount,
+				total,
+				failList
+			});
+		}
 	}
+	// ==============================================================
 };

@@ -1,9 +1,9 @@
 <template>
 	<mypage2 class-name="bgc-primary">
 		<mynavbar title="商品详情" headerClass="bgc-primary"></mynavbar>
-		<uv-swiper :displayMultipleItems="0" :list="imgList" key-name="url" @change="e => imgIndex = e.current"
-			:autoplay="false" indicatorStyle="{'left':'50%', 'transform':'translateX(-50%)'}" height="750rpx"
-			bg-color="#ffffff">
+		<uv-swiper :displayMultipleItems="0" :list="imgList" :loading="loadingImgs" key-name="url"
+			@change="e => imgIndex = e.current" :autoplay="false"
+			indicatorStyle="{'left':'50%', 'transform':'translateX(-50%)'}" height="750rpx" bg-color="#ffffff">
 			<template v-slot:indicator>
 				<view class="pdl-10 pdr-10 h-36px border-radius-36 flex flex-align-center"
 					style="background-color: rgba(0,0,0,0.3);">
@@ -106,6 +106,7 @@
 	const serviceStatus = ref(false);
 
 	// 页面数据
+	const loadingImgs = ref(true);
 	const imgIndex = ref(0);
 	const imgList = ref([]);
 	const data = ref({})
@@ -130,10 +131,14 @@
 			if (imgList.value.length === 0 && resData.main_pic) {
 				imgList.value.push(proxy.Pub.getImgUrl(resData.main_pic));
 			}
+			loadingImgs.value = false;
 		}
 	}
 
 	const buy = (type) => {
+		if (!proxy.Pub.hasLogin()) {
+			return proxy.Pub.tipsToLogin();
+		}
 		isBuy.value = type === 2;
 		dialogBuyStatus.value = 'show';
 	}
@@ -325,6 +330,13 @@
 		if (res.code == 1) {
 			proxy.Pub.msg(data.is_love == 1 ? '已取消收藏' : '收藏成功');
 			getGoodsDetail();
+		} else {
+			if (res.code == 401) {
+				return proxy.Pub.msg(res.msg || '登录已过期，请重新登录').then(() => {
+					proxy.Pub.toLogin();
+				});
+			}
+			proxy.Pub.msg(res.msg);
 		}
 	}
 

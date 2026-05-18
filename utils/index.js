@@ -144,7 +144,7 @@ class methods {
 		})
 	}
 	static toUserPage(url, params, isRedirect = false) {
-		if (!store.state.token) return this.msg('请先登录').then(() => {
+		if (!store.state.token) return this.msg('请登录后操作').then(() => {
 			uni.navigateTo({
 				url: '/pages-sub/user/login'
 			})
@@ -169,8 +169,13 @@ class methods {
 			url: url + queryParams(params)
 		})
 	}
+	static tipsToLogin() {
+		return this.msg('请登录后操作').then(() => {
+			this.toLogin();
+		});
+	}
 	static hasLogin() {
-		if (!store.state.token || Object.keys(store.state.userinfo).length == 0) {
+		if (!store.state.token) {
 			return false;
 		}
 		return true;

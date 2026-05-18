@@ -4,6 +4,10 @@ const apis = [{
 	method: 'post',
 	loading: true,
 }, {
+	name: 'bindUser',
+	url: '/user/bindUser',
+	method: 'get',
+}, {
 	name: 'upload',
 	url: '/common/upload',
 	method: 'postFile',
@@ -152,6 +156,7 @@ const apis = [{
 	name: 'withdraw',
 	url: '/user/withdraw',
 	method: 'post',
+	loading: true,
 }, {
 	name: 'withdrawLog',
 	url: '/user/withdrawLog',
@@ -205,6 +210,7 @@ const apis = [{
 	name: 'profile',
 	url: '/user/profile',
 	method: 'post',
+	loading: true
 }]
 
 

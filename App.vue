@@ -36,6 +36,18 @@
 		}
 	}
 
+	const bindUser = async (inviteCode) => {
+		const token = proxy.Pub.getStore('token');
+		if (!token) return false;
+		let params = {
+			invite_code: inviteCode
+		}
+		const res = await proxy.$api.bindUser(params);
+		if (res.code == 1) {
+
+		}
+	}
+
 	const getSceneParam = (sceneStr, name) => {
 		const reg = new RegExp(`(^|&)${name}=([^&]*)(&|$)`);
 		const result = sceneStr.match(reg);
@@ -47,26 +59,40 @@
 	onLaunch((options) => {
 		console.log('App Launch')
 		console.log("小程序启动参数：", options);
+
+		// ======================================
+		// 方式1：解析后端启动参数 q 中的 code 作为邀请码
+		// ======================================
 		let inviteCode = "";
-		// ======================================
-		// 【最高优先级】扫太阳码进入
-		// 只有扫码才会有：options.query.scene（字符串）
-		// ======================================
-		if (options.query && options.query.scene) {
+
+		// 方式1：普通链接二维码 q 参数
+		if (options.query?.q) {
 			try {
-				// 解码扫码参数
-				const sceneStr = decodeURIComponent(options.query.scene);
-				// 解析邀请码
-				inviteCode = getSceneParam(sceneStr, "invite_code");
-				console.log('解析邀请码', inviteCode);
+				const decodeUrl = decodeURIComponent(options.query.q);
+				console.log("解码q链接：", decodeUrl);
+				const codeMatch = decodeUrl.match(/invite_code=([^&]+)/);
+				if (codeMatch) inviteCode = codeMatch[1];
 			} catch (e) {}
-		} else if (options.query && options.query.invite_code) {
+		}
+
+		// 方式2：太阳码 scene
+		if (!inviteCode && options.query?.scene) {
+			try {
+				const sceneStr = decodeURIComponent(options.query.scene);
+				inviteCode = getSceneParam(sceneStr, "invite_code");
+			} catch (e) {}
+		}
+
+		// 方式3：直接参数
+		if (!inviteCode && options.query?.invite_code) {
 			inviteCode = options.query.invite_code;
 		}
-		console.log("获取到邀请码：", inviteCode);
+
+		// 最终
+		console.log("最终邀请码：", inviteCode);
 		if (inviteCode) {
-			console.log("获取到邀请码：", inviteCode);
 			uni.setStorageSync("invite_code", inviteCode);
+			bindUser(inviteCode)
 		}
 
 		uni.$on('update_userinfo', () => {

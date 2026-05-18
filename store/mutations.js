@@ -27,7 +27,9 @@ const mutations = {
 	},
 	rmStore: (state) => {
 		state.token = '';
+		state.cartNum = 0;
 		state.userinfo = {};
+		state.addressInfo = {};
 	}
 }
 export default mutations

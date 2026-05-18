@@ -139,7 +139,7 @@
 							</view>
 						</view>
 						<view class="flex flex-align-center h-112px click-effect"
-							@tap="Pub.toUserPage('/pages-sub/user/member-rights')">
+							@tap="Pub.toPage('/pages-sub/user/member-rights')">
 							<view class="pdl-28 pdr-18">
 								<uv-icon :name="Pub.getThemeImg('icon/huiyuanquanyi.png')" size="36rpx"></uv-icon>
 							</view>
@@ -318,6 +318,7 @@
 	const logout = () => {
 		proxy.Pub.confirm('您确定要退出登录吗？').then(() => {
 			proxy.Pub.setStore('rmStore');
+			uni.removeStorageSync('invite_code');
 			proxy.Pub.toLogin();
 		})
 	}

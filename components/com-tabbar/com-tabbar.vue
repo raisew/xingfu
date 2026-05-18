@@ -95,9 +95,16 @@
 		// 	}
 		// 	return false;
 		// }
+		if (index == 0) {
+			uni.$emit('update_index');
+		}
+		if (index == 1) {
+			uni.$emit('update_goods');
+		}
 		uni.switchTab({
 			url: item.pagePath
 		})
+
 	}
 	watch(() => props.index, (val) => {
 		pageIndex.value = val;

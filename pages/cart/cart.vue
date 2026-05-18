@@ -2,13 +2,15 @@
 	<mypage>
 		<view class="flex flex-column h-100vh overflow-hidden">
 			<mynavbar :is-back="false" title="购物车" header-class="bgc-base"></mynavbar>
-			<nodata v-if="!$store.state.token">
-				<template #msg>
-					<view class="pdt-40">
-						<text class="c-text-4">您还未登录，</text><text class="c-primary" @tap="Pub.toLogin()">去登录</text>
-					</view>
-				</template>
-			</nodata>
+			<view class="h-600px pd-24" v-if="!$store.state.token">
+				<nodata>
+					<template #msg>
+						<view class="pdt-40">
+							<text class="c-text-4">您还未登录，</text><text class="c-primary" @tap="Pub.toLogin()">去登录</text>
+						</view>
+					</template>
+				</nodata>
+			</view>
 
 			<!-- 使用封装的滚动组件 -->
 			<base-scroll-view v-else ref="scrollViewRef" style="flex:1; height: 0;" :refresher-enabled="enableRefresher"

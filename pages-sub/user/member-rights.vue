@@ -3,7 +3,7 @@
 		<view class="flex flex-column h-100vh overflow-hidden">
 			<mynavbar title="会员权益"></mynavbar>
 			<view class="flex-1">
-				<uv-image :src="Pub.getImgUrl(data.url)" width="100%" mode="widthFix"></uv-image>
+				<uv-image :src="Pub.getImgUrl(data.url)" width="100%" height="100%"></uv-image>
 			</view>
 		</view>
 	</mypage>

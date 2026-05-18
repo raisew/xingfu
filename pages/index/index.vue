@@ -241,8 +241,17 @@
 	const cartData = ref({});
 	const toAddCart = (data) => {
 		console.log(data);
+		if (!proxy.Pub.hasLogin()) {
+			return proxy.Pub.tipsToLogin();
+		}
 		cartData.value = data;
 		cartStatus.value = 'show';
+	}
+
+	const reloadGoods = () => {
+		goodsData.params.page = 1;
+		goodsData.loadStatus = 'loadmore';
+		getGoodsList();
 	}
 
 	const loadMore = () => {
@@ -271,6 +280,10 @@
 		calculateSwiperHeight();
 		getIndexBanner();
 		getGoodsList();
+		uni.$on('update_index', () => {
+			getIndexBanner();
+			reloadGoods();
+		})
 
 	});
 

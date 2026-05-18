@@ -13,7 +13,7 @@
 				<view class="flex flex-justify-center mgt-30">
 					<uv-image :src="Pub.getImgUrl(server.server_qrcode)" width="250rpx" height="250rpx"></uv-image>
 				</view>
-				<view class="mgt-24 flex flex-justify-center">
+				<view class="mgt-24 flex flex-justify-center" v-if="server.server_phone">
 					<view
 						class="flex flex-align-center flex-justify-center bd-c-primary-light-top bd-c-primary-light-bottom pdt-16 pdb-16">
 						<view class="flex flex-column" style="line-height: 22rpx;">
